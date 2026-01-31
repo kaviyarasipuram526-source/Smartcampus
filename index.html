@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>JJ Smart Campus</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: #e5e7eb;
+      text-align: center;
+      padding: 20px;
+    }
+
+    h1, h2 {
+      color: #38bdf8;
+    }
+
+    button {
+      width: 85%;
+      padding: 15px;
+      margin: 10px auto;
+      border: none;
+      border-radius: 10px;
+      background: #1e293b;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #38bdf8;
+      color: black;
+    }
+
+    .danger {
+      background: #dc2626;
+    }
+
+    .section {
+      display: none;
+      margin-top: 25px;
+    }
+
+    .card {
+      border: 1px solid #38bdf8;
+      border-radius: 12px;
+      padding: 15px;
+      margin: 15px 0;
+    }
+
+    .toast {
+      display: none;
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #22c55e;
+      color: black;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-weight: bold;
+    }
+
+    footer {
+      margin-top: 40px;
+      font-size: 14px;
+      color: #94a3b8;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- HOME -->
+<div id="home">
+  <h1>JJ Smart Campus</h1>
+  <p>One App. All Campus Needs.</p>
+
+  <button onclick="showSection('admin')">🚨 Emergency & Admin</button>
+  <button onclick="showSection('student')">🎓 Student Dashboard</button>
+  <button onclick="showSection('placement')">💼 Placement & Skill Gap</button>
+  <button onclick="showSection('team')">👥 Team</button>
+</div>
+
+<!-- ADMIN / EMERGENCY -->
+<div id="admin" class="section">
+  <h2>🚨 Emergency Dashboard</h2>
+
+  <div class="card">
+    <p>One-Tap Emergency Alert</p>
+    <button class="danger" onclick="sendAlert('Fire')">🔥 Fire Emergency</button>
+    <button class="danger" onclick="sendAlert('Medical')">🏥 Medical Emergency</button>
+    <button class="danger" onclick="sendAlert('Accident')">⚠️ Accident</button>
+  </div>
+
+  <p>Alert instantly notifies Security, Warden, Principal & HODs.</p>
+  <button onclick="goHome()">⬅ Back to Home</button>
+</div>
+
+<!-- STUDENT -->
+<div id="student" class="section">
+  <h2>🎓 Student Information</h2>
+
+  <div class="card">
+    <p><b>Name:</b> Student Name</p>
+    <p><b>Department:</b> AI & DS</p>
+    <p><b>Year:</b> 2nd Year</p>
+    <p><b>CGPA:</b> 8.4</p>
+  </div>
+
+  <div class="card">
+    <p>📢 Semester result uploaded</p>
+    <p>Student notified instantly</p>
+    <p>10th & 12th marks verified by staff</p>
+  </div>
+
+  <button onclick="goHome()">⬅ Back to Home</button>
+</div>
+
+<!-- PLACEMENT -->
+<div id="placement" class="section">
+  <h2>💼 Placement & Skill Gap</h2>
+
+  <div class="card">
+    <p><b>Interested Role:</b> Developer / Analyst</p>
+    <p><b>Suggested Skills:</b></p>
+    <ul style="list-style:none; padding:0;">
+      <li>✔ DSA Basics</li>
+      <li>✔ Python / Java</li>
+      <li>✔ Projects & Internships</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <p>Placement-related queries & grievances</p>
+    <p>Directly notified to Placement Cell</p>
+  </div>
+
+  <button onclick="goHome()">⬅ Back to Home</button>
+</div>
+
+<!-- TEAM -->
+<div id="team" class="section">
+  <h2>👥 Team</h2>
+
+  <div class="card">
+    <p><b>Team Name:</b> Noted.</p>
+    <p>4-Member Internal Hackathon Team</p>
+    <p>Focused on Smart Campus Digitalization</p>
+  </div>
+
+  <button onclick="goHome()">⬅ Back to Home</button>
+</div>
+
+<!-- TOAST -->
+<div id="toast" class="toast">Alert Sent Successfully 🚨</div>
+
+<!-- SCRIPT -->
+<script>
+  function showSection(id) {
+    document.getElementById("home").style.display = "none";
+
+    const sections = document.getElementsByClassName("section");
+    for (let i = 0; i < sections.length; i++) {
+      sections[i].style.display = "none";
+    }
+
+    document.getElementById(id).style.display = "block";
+  }
+
+  function goHome() {
+    document.getElementById("home").style.display = "block";
+
+    const sections = document.getElementsByClassName("section");
+    for (let i = 0; i < sections.length; i++) {
+      sections[i].style.display = "none";
+    }
+  }
+
+  function sendAlert(type) {
+    const toast = document.getElementById("toast");
+    toast.innerText = type + " Emergency Alert Sent 🚨";
+    toast.style.display = "block";
+
+    setTimeout(() => {
+      toast.style.display = "none";
+    }, 2500);
+  }
+</script>
+
+<footer>
+  © 2026 JJ Smart Campus | Hackathon Demo
+</footer>
+
+</body>
+  </html>
